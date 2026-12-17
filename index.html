@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFix AI — Rathinam Technical Campus</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="splash-inner">
+    <img src="images/logo.png" alt="Rathinam Technical Campus logo" class="splash-logo">
+    <div class="splash-kicker">RATHINAM TECHNICAL CAMPUS</div>
+    <h1>CAMPUS<span>FIX</span> AI</h1>
+    <p>FIX THE CAMPUS. FASTER.</p>
+    <div class="splash-bar"><i id="splashFill"></i></div>
+    <small>Click anywhere to enter</small>
+    <div class="credit">Created &amp; Edited by MANO</div>
+  </div>
+  <div class="cube c1"></div><div class="cube c2"></div><div class="cube c3"></div>
+</div>
+
+<div id="loginView" class="hidden">
+  <header class="login-head">
+    <img src="images/logo.png" alt="Rathinam Technical Campus logo">
+    <div><strong>RATHINAM TECHNICAL CAMPUS</strong><span>CampusFix AI · Issue Resolution System</span></div>
+  </header>
+  <main class="login-grid">
+    <section class="login-hero reveal-left">
+      <div class="sticker">EST. FOR STUDENTS</div>
+      <h1>FIX THE<br>CAMPUS.<br><em>FASTER.</em></h1>
+      <p>Report a broken fan, a leaking tap or a dark corridor. AI reads it, ranks it, routes it — and you watch it get fixed, stamp by stamp.</p>
+      <div class="hero-ticket" id="heroTicket">
+        <div class="ticket-top"><span>CF-1020</span><span class="stamp st-progress">IN PROGRESS</span></div>
+        <strong>Broken window glass in lab</strong>
+        <span>Lab Block · Chemistry Lab · Safety</span>
+        <div class="perf"></div>
+        <span class="ticket-foot">SLA 1.8 days left · Sneha R assigned</span>
+      </div>
+      <div class="login-stats">
+        <div><b id="lsTotal">20</b><span>Complaints</span></div>
+        <div><b id="lsResolved">0</b><span>Resolved</span></div>
+        <div><b>8</b><span>Staff on duty</span></div>
+      </div>
+    </section>
+    <section class="login-card reveal-right">
+      <div class="portal-tabs" role="tablist">
+        <button id="tabStudent" class="ptab active" type="button">STUDENT PORTAL</button>
+        <button id="tabAdmin" class="ptab" type="button">ADMIN PORTAL</button>
+      </div>
+      <form id="studentLogin" class="login-form">
+        <h2 data-en="Student Login" data-ta="மாணவர் உள்நுழைவு">Student Login</h2>
+        <label>Student Name<input id="stuName" required value="MANO G" autocomplete="name"></label>
+        <label>Roll Number<input id="stuRoll" required value="RTC2026BAM047" autocomplete="off"></label>
+        <button class="btn btn-orange" type="submit">ENTER STUDENT PORTAL →</button>
+      </form>
+      <form id="adminLogin" class="login-form hidden">
+        <h2 data-en="Admin Login" data-ta="நிர்வாக உள்நுழைவு">Admin Login</h2>
+        <label>Username<input id="admUser" required value="admin" autocomplete="username"></label>
+        <label>Password<input id="admPass" type="password" required placeholder="Enter password" autocomplete="current-password"></label>
+        <button class="btn btn-cobalt" type="submit">ENTER ADMIN PORTAL →</button>
+        <p class="form-msg" id="adminMsg"></p>
+      </form>
+      <div class="login-credit">Created &amp; Edited by MANO<br>MANO G · Batch 2026–2030 · RTC2026BAM047</div>
+    </section>
+  </main>
+  <div class="ticker"><div class="ticker-track" id="loginTicker"></div></div>
+</div>
+
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="brand"><img src="images/logo.png" alt="Rathinam Technical Campus logo">
+      <div><strong>CAMPUSFIX AI</strong><span id="portalLabel">Student Portal</span></div>
+    </div>
+    <nav class="mainnav" id="mainNav">
+      <button data-view="dashboard" class="navbtn active" type="button" data-en="Dashboard" data-ta="முகப்பு">Dashboard</button>
+      <button data-view="report" class="navbtn student-only" type="button" data-en="Report Issue" data-ta="புகார் செய்">Report Issue</button>
+      <button data-view="track" class="navbtn" type="button" data-en="Track" data-ta="கண்காணி">Track</button>
+      <button data-view="complaints" class="navbtn" type="button" data-en="All Complaints" data-ta="அனைத்து புகார்கள்">All Complaints</button>
+      <button data-view="admin" class="navbtn admin-only hidden" type="button">Admin Ledger</button>
+      <button data-view="map" class="navbtn" type="button" data-en="Campus Map" data-ta="வளாக வரைபடம்">Campus Map</button>
+      <button data-view="analytics" class="navbtn" type="button" data-en="Analytics" data-ta="பகுப்பாய்வு">Analytics</button>
+      <button data-view="notifications" class="navbtn" type="button">Notifications <b id="notifBadge" class="badge">0</b></button>
+    </nav>
+    <div class="top-actions">
+      <button id="langBtn" class="chip" type="button">தமிழ்</button>
+      <button id="voiceBtn" class="chip" type="button">🔊 Voice</button>
+      <button id="presentBtn" class="chip" type="button">▶ Present</button>
+      <button id="perfBtn" class="chip" type="button">⚡ Performance</button>
+      <span id="userChip" class="user-chip"></span>
+      <button id="logoutBtn" class="chip chip-dark" type="button">Logout</button>
+    </div>
+  </header>
+  <div class="ticker"><div class="ticker-track" id="appTicker"></div></div>
+
+  <main class="wrap">
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view anim-rise">
+      <div class="dash-hero">
+        <div>
+          <div class="sticker" id="dashSticker">STUDENT PORTAL</div>
+          <h2 class="mega" data-en="FIX THE CAMPUS. FASTER." data-ta="வளாகத்தை சரிசெய். வேகமாக.">FIX THE CAMPUS. FASTER.</h2>
+          <p id="dashSub">Every complaint gets an AI priority, a staff owner and an SLA stamp.</p>
+          <div class="hero-actions">
+            <button class="btn btn-orange student-only" data-goto="report" type="button">+ REPORT AN ISSUE</button>
+            <button class="btn btn-ink admin-only hidden" data-goto="admin" type="button">OPEN ADMIN LEDGER</button>
+            <button class="btn btn-paper" data-goto="complaints" type="button">VIEW ALL COMPLAINTS →</button>
+          </div>
+        </div>
+        <div class="ticket3d-wrap"><div class="ticket3d" id="ticket3d">
+          <div class="t3-face"><img src="images/logo.png" alt=""><strong>CAMPUSFIX</strong><span>AI PRIORITY ENGINE</span><div class="perf"></div><span id="t3Status">LIVE · 20 TICKETS</span></div>
+        </div><small>Drag to rotate</small></div>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="dash-cols">
+        <div class="panel anim-slide"><h3 data-en="Latest Complaints" data-ta="சமீபத்திய புகார்கள்">Latest Complaints</h3><div id="latestList" class="ledger"></div></div>
+        <div class="panel anim-zoom"><h3 data-en="Category Load" data-ta="பிரிவு சுமை">Category Load</h3><canvas id="dashChart" width="520" height="300"></canvas><div id="dashLegend" class="legend"></div></div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="view-report" class="view hidden anim-flip">
+      <h2 class="section-title" data-en="Report an Issue" data-ta="பிரச்சினையை புகார் செய்">Report an Issue</h2>
+      <div class="report-grid">
+        <form id="reportForm" class="panel form-panel">
+          <label>Issue Title<input id="rTitle" required placeholder="e.g. Spark from switch board"></label>
+          <div class="form-row">
+            <label>Block / Location<select id="rBlock"><option>A Block</option><option>B Block</option><option>C Block</option><option>Lab Block</option><option>Library</option><option>Hostel</option><option>Canteen</option><option>Admin Block</option><option>Ground</option></select></label>
+            <label>Exact Spot<input id="rSpot" required placeholder="Room 208, 2nd Floor"></label>
+          </div>
+          <label>Description<textarea id="rDesc" rows="4" required placeholder="Describe the problem clearly..."></textarea></label>
+          <label>Photo (optional)<input id="rPhoto" type="file" accept="image/*"></label>
+          <img id="photoPreview" class="photo-preview hidden" alt="Uploaded issue photo preview">
+          <div class="sample-row">
+            <span>Try:</span>
+            <button type="button" class="chip sample" data-sample="spark">⚡ Spark danger</button>
+            <button type="button" class="chip sample" data-sample="water">💧 Water leak</button>
+            <button type="button" class="chip sample" data-sample="wifi">📶 Wi-Fi down</button>
+          </div>
+          <button class="btn btn-orange" type="submit">SUBMIT COMPLAINT →</button>
+        </form>
+        <aside class="panel ai-panel anim-zoom">
+          <h3>🤖 AI Analysis</h3>
+          <div id="aiBox"><p>Type a title and description — AI detects category, priority and department live.</p></div>
+          <div id="slipBox" class="hidden">
+            <h3>🎫 Tracking Slip</h3>
+            <div class="slip"><canvas id="qrCanvas" width="160" height="160"></canvas><div id="slipText"></div></div>
+            <button class="btn btn-ink" id="printSlipBtn" type="button">PRINT SLIP</button>
+            <button class="btn btn-paper" id="trackSlipBtn" type="button">TRACK THIS →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TRACK -->
+    <section id="view-track" class="view hidden anim-slide">
+      <h2 class="section-title" data-en="Track Complaint" data-ta="புகாரை கண்காணி">Track Complaint</h2>
+      <form id="trackForm" class="panel track-bar">
+        <input id="trackId" placeholder="Enter Complaint ID — e.g. CF-1020" required>
+        <button class="btn btn-cobalt" type="submit">TRACK →</button>
+      </form>
+      <div id="trackResult"></div>
+    </section>
+
+    <!-- COMPLAINTS -->
+    <section id="view-complaints" class="view hidden anim-rise">
+      <h2 class="section-title" data-en="All Complaints" data-ta="அனைத்து புகார்கள்">All Complaints</h2>
+      <div class="panel filter-bar">
+        <input id="fSearch" placeholder="Search title, ID, location, student...">
+        <select id="fCategory"><option value="">All Categories</option></select>
+        <select id="fPriority"><option value="">All Priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+        <select id="fStatus"><option value="">All Status</option><option>Pending</option><option>In Progress</option><option>Resolved</option><option>Rejected</option></select>
+        <select id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="priority">Priority first</option></select>
+        <button class="chip" id="clearFilters" type="button">Clear</button>
+        <span id="filterCount"></span>
+      </div>
+      <div id="complaintGrid" class="ticket-grid"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view hidden anim-ledger">
+      <h2 class="section-title">Admin Ledger</h2>
+      <div class="panel admin-tools">
+        <button class="btn btn-orange" id="bulkResolveBtn" type="button">✓ BULK RESOLVE SELECTED</button>
+        <button class="btn btn-cobalt" id="exportCsvBtn" type="button">⬇ EXPORT CSV</button>
+        <button class="btn btn-ink" id="printReportBtn" type="button">🖨 PRINT REPORT</button>
+        <button class="btn btn-paper" id="resetDataBtn" type="button">↺ RESET DATA</button>
+        <span id="adminCount"></span>
+      </div>
+      <div class="panel"><div id="adminLedger" class="ledger"></div></div>
+    </section>
+
+    <!-- MAP -->
+    <section id="view-map" class="view hidden anim-zoom">
+      <h2 class="section-title" data-en="Campus Map" data-ta="வளாக வரைபடம்">Campus Map</h2>
+      <div class="map-grid">
+        <div class="panel campus-map" id="campusMap"></div>
+        <aside class="panel"><h3>Block Heat</h3><div id="blockHeat"></div>
+        <p class="map-note">Pin size = open complaints in that block. Click a pin to filter complaints.</p></aside>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="view-analytics" class="view hidden anim-rise">
+      <h2 class="section-title" data-en="Analytics" data-ta="பகுப்பாய்வு">Analytics</h2>
+      <div class="dash-cols">
+        <div class="panel"><h3>Status Overview</h3><canvas id="statusChart" width="520" height="300"></canvas><div id="statusLegend" class="legend"></div></div>
+        <div class="panel"><h3>Weekly Complaints</h3><canvas id="weekChart" width="520" height="300"></canvas></div>
+      </div>
+      <div class="dash-cols">
+        <div class="panel"><h3>🏆 Top Reporters</h3><div id="reporterBoard" class="ledger"></div></div>
+        <div class="panel"><h3>🛠️ Staff Leaderboard</h3><div id="staffBoard" class="ledger"></div></div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="view-notifications" class="view hidden anim-slide">
+      <h2 class="section-title">Notifications</h2>
+      <div class="panel admin-tools"><button class="btn btn-ink" id="markReadBtn" type="button">✓ MARK ALL READ</button></div>
+      <div id="notifList" class="ledger"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="images/logo.png" alt="Rathinam Technical Campus logo">
+    <div><strong>CAMPUSFIX AI · Rathinam Technical Campus</strong>
+    <span>Created &amp; Edited by MANO · MANO G · Batch 2026–2030 · RTC2026BAM047</span></div>
+  </footer>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card" id="modalCard"></div></div>
+<div id="toast" class="toast hidden"></div>
+<div id="presentBar" class="present-bar hidden"><span id="presentCaption"></span><button id="presentStop" type="button">■ Stop</button></div>
+<script src="script.js"></script>
+</body>
+</html>
